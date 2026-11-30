@@ -11,6 +11,8 @@ import sys
 import time
 from pathlib import Path
 
+from .banner import banner
+
 
 def _predict(argv):
     ap = argparse.ArgumentParser(prog="celltouch predict", description="Segment nuclei in 3D TIFF stacks.")
@@ -64,9 +66,12 @@ def _export(argv):
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] in ("-h", "--help"):
+        banner()
         print(__doc__)
         return
     cmd, rest = argv[0], argv[1:]
+    if cmd in ("predict", "train") and not {"-h", "--help"} & set(rest):
+        banner()
     if cmd == "predict":
         _predict(rest)
     elif cmd == "train":

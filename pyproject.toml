@@ -38,4 +38,4 @@ version = { attr = "celltouch.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-celltouch = ["configs/*.yaml"]
+celltouch = ["configs/*.yaml", "assets/*"]

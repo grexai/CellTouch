@@ -37,3 +37,12 @@ def test_invert_and_clip_settings():
     assert m.segment(img, voxel_size=(2.0, 0.5, 0.5), diameter=12).shape == img.shape
     assert Settings.from_dict(dict(invert=True)).invert and not Settings.from_dict({}).invert
 
+
+def test_banner_only_on_a_terminal(capsys):
+    import io
+    from celltouch.banner import banner
+    banner(io.StringIO())                                   # not a tty: silent
+    assert capsys.readouterr().err == ""
+    from importlib.resources import files
+    for name in ("logo.txt", "logo.ansi"):                 # shipped as package data
+        assert (files("celltouch") / "assets" / name).is_file()

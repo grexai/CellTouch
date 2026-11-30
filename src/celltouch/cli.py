@@ -33,6 +33,8 @@ def _predict(argv):
     ap.add_argument("--clip-percentiles", nargs=2, type=float, default=None, metavar=("LO", "HI"),
                     help="intensity clipping before z-scoring (default 0.5 99.5; 0.5 99.99 for sparse volumes)")
     ap.add_argument("--invert", action="store_true", help="dark nuclei on a bright background (e.g. micro-CT)")
+    ap.add_argument("--smooth", nargs="?", type=float, const=0.5, default=None, metavar="UM",
+                    help="smooth the output masks with a Gaussian of UM microns (default 0.5); off unless given")
     a = ap.parse_args(argv)
 
     import glob
@@ -55,6 +57,8 @@ def _predict(argv):
         over["clip_percentiles"] = tuple(a.clip_percentiles)
     if a.invert:
         over["invert"] = True
+    if a.smooth:
+        over["smooth_um"] = a.smooth
     m = (CellTouch.from_checkpoint(a.model, device=a.device, **over) if a.model.endswith(".pt")
          else CellTouch.from_pretrained(a.model, fold=a.fold, device=a.device, **over))
     print(m)

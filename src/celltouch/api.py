@@ -49,6 +49,7 @@ class Settings:
     min_voxels: int = 0                         # on the grid the model runs on
     min_frac: float = 0.0                       # native grids: min size as a fraction of the median object
     min_conf: float = 0.8                       # min mean foreground probability of an object
+    smooth_um: float = 0.0                      # output masks: Gaussian per nucleus, in um (0 = off, as in the paper)
     extra: dict = field(default_factory=dict)
 
     @classmethod
@@ -150,6 +151,9 @@ class CellTouch:
         del out
         if lab.shape != image.shape:
             lab = to_shape(lab, image.shape)
+        if self.settings.smooth_um > 0:
+            from .smooth import smooth_labels
+            lab = smooth_labels(lab, voxel_size, self.settings.smooth_um)
         return lab.astype(np.uint16 if lab.max() < 65536 else np.uint32)
 
     def __repr__(self):

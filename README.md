@@ -55,6 +55,7 @@ overridden, e.g. `CellTouch.from_pretrained("general", min_conf=0.5)`:
 | `min_conf` | minimum mean foreground probability of an object |
 | `clip_percentiles` | intensity clipping before z-scoring, per volume (default 0.5 and 99.5, `--clip-percentiles`) |
 | `invert` | invert intensities first, for dark nuclei on a bright background (`--invert`) |
+| `smooth_um` | smooth the output masks per nucleus, in µm (`--smooth`, 0.5 µm; off by default, as in the paper) |
 | `tile_step` | sliding-window step as a fraction of the patch |
 
 Test-time augmentation is off by default (`--tta` turns it on); all results in the paper are without it.

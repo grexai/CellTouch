@@ -73,3 +73,18 @@ def test_read_stack_channels_and_metadata(tmp_path):
                      metadata=dict(axes="ZYX", PhysicalSizeZ=1.5, PhysicalSizeY=0.5, PhysicalSizeX=0.5))
     assert np.allclose(metadata_voxel(tmp_path / "ome.ome.tif"), (1.5, 0.5, 0.5))
 
+
+def test_smooth_labels_keeps_objects_and_rounds_corners():
+    import time
+    from celltouch.smooth import smooth_labels
+    lab = np.zeros((20, 60, 60), np.uint16)
+    lab[5:15, 10:30, 10:30] = 1                               # two touching boxes, as nearest-neighbour blocks look
+    lab[5:15, 10:30, 30:50] = 2
+    lab[2, 2, 2] = 3                                           # one voxel: must survive
+    t = time.perf_counter()
+    out = smooth_labels(lab, voxel_size=(1.0, 0.25, 0.25), sigma_um=0.5)
+    assert time.perf_counter() - t < 5
+    assert set(np.unique(out)) == {0, 1, 2, 3}
+    assert out[10, 10, 10] == 0 and out[10, 20, 20] == 1      # corner rounded off, interior kept
+    assert abs(int((out == 1).sum()) - int((lab == 1).sum())) < 0.2 * (lab == 1).sum()
+    assert (out[10, 20, 29:32] != 0).all()                    # no gap opened between touching nuclei

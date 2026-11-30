@@ -1,0 +1,111 @@
+# General model: isotropic grids with nucleus ~24 voxels (paper, general regime).
+# Training configuration used in the paper; set the data paths.
+data:
+  raw_root: 'PATH/TO/RAW  # folder with images/ and masks/'
+  cache_dir: PATH/TO/CACHE
+  splits_file: PATH/TO/splits.json
+  voxel_size_file: PATH/TO/voxel_size.json
+  n_folds: 3
+  seed: 0
+preprocess:
+  z_anisotropy: 1.0
+  clip_percentiles:
+  - 0.5
+  - 99.5
+  boundary_width_z: 0.5
+  boundary_width_xy: 4
+  min_instance_voxels: 20
+  separation_cap: 23.0
+  contact_width_xy: 2.0
+  contact_footprint:
+  - 3
+  - 3
+  - 3
+  target: flows
+  flow_method: gradient
+  aux_targets:
+  - contact
+model:
+  in_channels: 1
+  num_classes: 5
+  base_features: 32
+  max_features: 320
+  pool_kernels:
+  - - 2
+    - 2
+    - 2
+  - - 2
+    - 2
+    - 2
+  - - 2
+    - 2
+    - 2
+  - - 2
+    - 2
+    - 2
+  - - 2
+    - 2
+    - 2
+  conv_kernels: null
+  norm: instance
+  deep_supervision: true
+train:
+  patch_size:
+  - 64
+  - 128
+  - 128
+  batch_size: 14
+  epochs: 70
+  iters_per_epoch: 500
+  lr: 0.003
+  weight_decay: 3.0e-05
+  momentum: 0.99
+  oversample_foreground: 0.5
+  num_workers: 8
+  amp: true
+  device: cuda:0
+  flow_scale: 5.0
+  flow_weight: 1.0
+  foreground_weight: 1.0
+  distance_scale: 14.4
+  distance_weight: 1.0
+  boundary_weight: 1.0
+  boundary_pos_weight: 15.0
+  contact_weight: 1.0
+  contact_pos_weight: 20.0
+  separation_scale: 23.0
+  separation_weight: 1.0
+  class_weights: null
+  ce_weight: 1.0
+  dice_weight: 1.0
+  val_every: 10
+  val_crop:
+  - 96
+  - 288
+  - 288
+  output_dir: runs
+inference:
+  tile_step: 0.75
+  mirror_tta: true
+  batch_size: 16
+postprocess:
+  seed_mode: absolute
+  seed_prominence: 1.0
+  seed_distance: 2.0
+  boundary_threshold: 0.5
+  foreground_threshold: 0.5
+  flow_iterations: 64
+  suppress: true
+  normalise_flow: false
+  min_instance_voxels: 20
+  seed_threshold: 0.5
+  min_seed_voxels: 10
+  min_seed_radius: 0.0
+  min_instance_radius: 0.0
+  smooth_sigma:
+  - 0.0
+  - 0.0
+  - 0.0
+  z_anisotropy: 1.0
+  method: contact
+  surface: contact

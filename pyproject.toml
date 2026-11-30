@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "celltouch"
+dynamic = ["version"]
+description = "3D nucleus instance segmentation that separates touching nuclei with a contact channel"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Istvan Grexa" }, { name = "Peter Horvath" }]
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-image>=0.22",
+    "tifffile>=2024.1.30",
+    "imagecodecs>=2024.1",
+    "edt>=2.4",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+celltouch = "celltouch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/grexai/CellTouch"
+Paper = "https://github.com/grexai/CellTouch-paper"
+
+[tool.setuptools.dynamic]
+version = { attr = "celltouch.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+celltouch = ["configs/*.yaml"]

@@ -46,3 +46,30 @@ def test_banner_only_on_a_terminal(capsys):
     from importlib.resources import files
     for name in ("logo.txt", "logo.ansi"):                 # shipped as package data
         assert (files("celltouch") / "assets" / name).is_file()
+
+
+def test_read_stack_channels_and_metadata(tmp_path):
+    import pytest
+    import tifffile
+    from celltouch.io import metadata_voxel, read_stack
+
+    rgb = np.zeros((5, 16, 16, 3), np.uint8)
+    rgb[..., 0] = 7                                           # nuclei only in red, as in microscope RGB exports
+    tifffile.imwrite(tmp_path / "rgb.tif", rgb, photometric="rgb")
+    img, vox, note = read_stack(tmp_path / "rgb.tif")
+    assert img.shape == (5, 16, 16) and img.max() == 7 and vox is None and "channel 0" in note
+    assert metadata_voxel(tmp_path / "rgb.tif") is None       # 72 dpi defaults are not a voxel size
+
+    two = np.ones((5, 2, 16, 16), np.uint16)                  # ImageJ ZCYX, both channels non-empty
+    tifffile.imwrite(tmp_path / "zc.tif", two, imagej=True, resolution=(1 / 0.25, 1 / 0.25),
+                     metadata=dict(axes="ZCYX", spacing=2.0, unit="micron"))
+    with pytest.raises(ValueError, match="--channel"):
+        read_stack(tmp_path / "zc.tif")
+    img, vox, _ = read_stack(tmp_path / "zc.tif", channel=1)
+    assert img.shape == (5, 16, 16)
+    assert np.allclose(vox, (2.0, 0.25, 0.25)) and np.allclose(metadata_voxel(tmp_path / "zc.tif"), vox)
+
+    tifffile.imwrite(tmp_path / "ome.ome.tif", np.ones((4, 8, 8), np.uint16), ome=True,
+                     metadata=dict(axes="ZYX", PhysicalSizeZ=1.5, PhysicalSizeY=0.5, PhysicalSizeX=0.5))
+    assert np.allclose(metadata_voxel(tmp_path / "ome.ome.tif"), (1.5, 0.5, 0.5))
+

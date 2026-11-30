@@ -10,7 +10,7 @@ import shutil
 import sys
 from importlib.resources import files
 
-WIDTH = 125
+WIDTH = 102
 
 
 def banner(stream=None):
@@ -25,7 +25,8 @@ def banner(stream=None):
               and os.environ.get("COLORTERM", "").lower() in ("truecolor", "24bit"))
     try:
         art = (files("celltouch") / "assets" / ("logo.ansi" if colour else "logo.txt")).read_text("utf-8")
+        indent = (files("celltouch") / "assets" / "logo.txt").read_text("utf-8").rstrip("\n").splitlines()[-1].find("$")
         print(art.rstrip("\n"), file=stream)
-        print(f"{'':50s}v{__version__}\n", file=stream)
+        print(" " * max(indent, 0) + f"v{__version__}\n", file=stream)
     except (OSError, UnicodeEncodeError):        # missing asset or a terminal that cannot show block glyphs
         print(f"CellTouch {__version__}", file=stream)

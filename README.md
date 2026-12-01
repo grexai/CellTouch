@@ -19,7 +19,7 @@ Command line, one or more TIFF stacks in (z, y, x) order, voxel size in µm with
 
 ```bash
 celltouch predict spheroid.tif --voxel-size 2 0.144 0.144
-celltouch predict *.tif --voxel-size 2 0.144 0.144 --model inhouse --out masks/
+celltouch predict *.tif --voxel-size 2 0.144 0.144 --model spheroid --out masks/
 ```
 
 Python:
@@ -39,7 +39,7 @@ labels = model.segment(tifffile.imread("spheroid.tif"), voxel_size=(2.0, 0.144, 
 | name | trained on | grid it runs on | use for |
 |---|---|---|---|
 | `general` | in-house light-sheet spheroids + BlastoSPIM 1.0/2.0, NucMM-Z/M, *C. elegans* | isotropic, resampled so a nucleus spans ~24 voxels | most data; set `--diameter` (µm) if nuclei are not ~12 µm |
-| `inhouse` | in-house light-sheet spheroids only | native anisotropic grid | light-sheet spheroids similar to the training data |
+| `spheroid` | in-house light-sheet spheroids only | native anisotropic grid | light-sheet spheroids similar to the training data (the paper's in-house model; `inhouse` also works) |
 
 Each model was trained in three cross-validation folds; `--fold` (`fold=`) selects one, fold 0 by default.
 

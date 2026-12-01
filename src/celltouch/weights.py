@@ -37,11 +37,14 @@ MODELS = {
         0: "4a6b3a7a3a1e2d2612aa4c8506e1f3cb17bffa8fb912da46e3004f2f70b8c374",
         1: "4b919a492f82b1faed05b9a813139f97b9b8eb138360f0b68f51d0f297353051",
         2: "48491a1cbf91bdb6b60ea43277c0b478fc39070665e057094348445dc6755a6d"}),
-    "inhouse": dict(preset="native", folds={
+    "spheroid": dict(preset="native", folds={
         0: "8c84ac891fa63c3277b035f9e1302e930462db572e63281d227b418707756d00",
         1: "2ac4720fa9900a4222af3611f940bd2d1ad60c75ae0180071ea0ec02ae4b031b",
         2: "89c6b20d70ce8c03c58645909b423e5b42f84f82b843f91899efb94fa6bea27d"}),
 }
+
+
+ALIASES = {"inhouse": "spheroid"}      # the paper's name for the spheroid model
 
 
 def url(name, fold):
@@ -70,6 +73,7 @@ def sha256(path):
 
 def fetch(name, fold=0):
     """Local path of a released model, downloading it on first use."""
+    name = ALIASES.get(name, name)
     if name not in MODELS:
         raise KeyError(f"unknown model {name!r}; available: {sorted(MODELS)}")
     folds = MODELS[name]["folds"]

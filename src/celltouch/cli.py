@@ -1,6 +1,6 @@
 """celltouch command line.
 
-    celltouch predict IMAGE.tif [...] [--voxel-size 2 0.144 0.144] [--model general|inhouse|CKPT.pt] [--out DIR]
+    celltouch predict IMAGE.tif [...] [--voxel-size 2 0.144 0.144] [--model general|spheroid|CKPT.pt] [--out DIR]
     celltouch train --config CONFIG.yaml --fold 0 [--set train.epochs=50 ...]
     celltouch preprocess --config CONFIG.yaml
     celltouch export RUN/last.pt OUT.pt --preset general|native
@@ -21,7 +21,7 @@ def _predict(argv):
                     help="voxel size in um, z first (default: from ImageJ or OME metadata in the file)")
     ap.add_argument("--channel", type=int, default=None,
                     help="nucleus channel of a multichannel/RGB file (default: the only non-empty one)")
-    ap.add_argument("--model", default="general", help="released model name or a checkpoint .pt")
+    ap.add_argument("--model", default="general", help="general (default), spheroid, or a checkpoint .pt")
     ap.add_argument("--fold", type=int, default=0, help="which fold of a released model")
     ap.add_argument("--diameter", type=float, default=None,
                     help="typical nucleus diameter in um (general models; default 12)")

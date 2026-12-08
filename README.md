@@ -1,9 +1,43 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo_dark.svg">
+    <img src="docs/logo.svg" alt="CellTouch" width="520">
+  </picture>
+</p>
+
 # CellTouch
 
 3D nucleus instance segmentation for dense, anisotropically sampled 3D cell cultures (spheroids, organoids).
 Besides the foreground and a flow field, the network predicts a **contact channel** that marks only the
 surfaces where two nuclei touch. Carving that surface out of the foreground separates touching nuclei
 directly from the network output, without seeds or watershed.
+
+<p align="center">
+  <img src="docs/spheroid.gif" alt="A light-sheet spheroid segmented by CellTouch, rotating with a moving half cut" width="640">
+</p>
+
+## Results
+
+On the paper's test sets the released `general` model gives the best mean AP on six of seven, against
+StarDist-3D, Cellpose-SAM (2.5D and 3D), Omnipose and NucVerse3D.
+The gain is largest at strict overlap (F1 at IoU 0.75), so the outlines of touching nuclei are more accurate,
+not just the counts.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/results_dark.gif">
+    <img src="docs/results.gif" alt="Mean AP and F1 at IoU 0.75 of the released CellTouch general model and of the best other method on each test set. CellTouch is higher on MaCS, LSS, BlastoSPIM 1.0 and 2.0, NucMM-Z and C. elegans, and lower on NucMM-M." width="880">
+  </picture>
+</p>
+
+Mean over three cross-validation folds, no test-time augmentation for any method. The other methods were
+retrained or fine-tuned on the same data. Full tables, the Axial
+Sampling Dataset and the statistics are in the [paper repository](https://github.com/grexai/CellTouch-paper).
+
+<p align="center">
+  <img src="docs/blastospim.gif" alt="BlastoSPIM mouse embryo segmented by CellTouch" width="400">
+  <img src="docs/celegans.gif" alt="C. elegans embryo segmented by CellTouch" width="400">
+</p>
 
 ## Install
 

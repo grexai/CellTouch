@@ -31,8 +31,7 @@ not just the counts.
 </p>
 
 <p align="center">
-  <img src="docs/blastospim.gif" alt="BlastoSPIM mouse embryo segmented by CellTouch" width="400">
-  <img src="docs/celegans.gif" alt="C. elegans embryo segmented by CellTouch" width="400">
+  <img src="docs/celegans.gif" alt="C. elegans embryo segmented by CellTouch" width="640">
 </p>
 
 ## Install

@@ -30,10 +30,6 @@ not just the counts.
   </picture>
 </p>
 
-Mean over three cross-validation folds, no test-time augmentation for any method. The other methods were
-retrained or fine-tuned on the same data. Full tables, the Axial
-Sampling Dataset and the statistics are in the [paper repository](https://github.com/grexai/CellTouch-paper).
-
 <p align="center">
   <img src="docs/blastospim.gif" alt="BlastoSPIM mouse embryo segmented by CellTouch" width="400">
   <img src="docs/celegans.gif" alt="C. elegans embryo segmented by CellTouch" width="400">

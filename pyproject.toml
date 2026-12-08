@@ -8,6 +8,7 @@ dynamic = ["version"]
 description = "3D nucleus instance segmentation that separates touching nuclei with a contact channel"
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT" }
 authors = [{ name = "Istvan Grexa" }, { name = "Peter Horvath" }]
 dependencies = [
     "torch>=2.4",

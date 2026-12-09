@@ -123,6 +123,8 @@ grid); these are the configurations used in the paper.
 Code, data links and scripts that reproduce every figure and table of the paper:
 <https://github.com/grexai/CellTouch-paper>
 
+Annotated in-house volumes (MaCS, LSS and the Axial Sampling Dataset): <https://doi.org/10.5281/zenodo.24563346>
+
 If you use CellTouch, please cite:
 
 > I. Grexa, M. Bolf, E. Recsanyi, A. Diosdi, P. Horvath. CellTouch: Learning to separate touching nuclei in

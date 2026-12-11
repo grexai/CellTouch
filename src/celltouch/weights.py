@@ -34,13 +34,13 @@ HF_REPO = "grexai/CellTouch"
 HF_REVISION = "main"          # pin to a tag (e.g. "v1.0.0") at release, so a model can never change under a paper
 MODELS = {
     "general": dict(preset="general", folds={
-        0: "4a6b3a7a3a1e2d2612aa4c8506e1f3cb17bffa8fb912da46e3004f2f70b8c374",
-        1: "4b919a492f82b1faed05b9a813139f97b9b8eb138360f0b68f51d0f297353051",
-        2: "48491a1cbf91bdb6b60ea43277c0b478fc39070665e057094348445dc6755a6d"}),
+        0: "e8b472b7d6f18fff44d3f11317033a11dd77e7912ed191d66f19a0487180996a",
+        1: "117e9ca1f9bb3a85a8712972fbf918a2ec3b635c071cc7a8c95e90ff3f2dfb0d",
+        2: "5f9bc5aa7c10970452c7d76f27fde0ee6ab65bd884b01fb6ead2d557851b7782"}),
     "spheroid": dict(preset="native", folds={
-        0: "8c84ac891fa63c3277b035f9e1302e930462db572e63281d227b418707756d00",
-        1: "2ac4720fa9900a4222af3611f940bd2d1ad60c75ae0180071ea0ec02ae4b031b",
-        2: "89c6b20d70ce8c03c58645909b423e5b42f84f82b843f91899efb94fa6bea27d"}),
+        0: "b92713655e35acb346aa89e5f6af609a8d60f83bc09fd293adaf9b224be1eccf",
+        1: "96543af47348bacc5702a300af33fc47404a27d4894cbc260fcd6cedcc6346a6",
+        2: "d130e032368a730808c74ed4ae67e80e4e6023a9e78bf836a10b87eb04f93fd3"}),
 }
 
 
@@ -53,11 +53,30 @@ def url(name, fold):
 CACHE = Path(os.environ.get("CELLTOUCH_CACHE", Path.home() / ".cache" / "celltouch"))
 
 
+def portable(config):
+    """The training config without the machine it ran on: data and output paths relative, no dataset groups."""
+    cfg = {k: dict(v) if isinstance(v, dict) else v for k, v in config.items()}
+    if "paths" in cfg:
+        cfg["paths"] = {k: ("." if k == "work" else "datasets" if k == "raw_root" else v)
+                        for k, v in cfg["paths"].items()}
+    data = cfg.get("data", {})
+    for k in ("voxel_size_file", "cache_dir", "splits_file"):
+        if isinstance(data.get(k), str):
+            data[k] = "data/" + Path(data[k]).name
+    if "raw_root" in data:
+        data["raw_root"] = "datasets"
+    if "duplicate_groups" in data:
+        data["duplicate_groups"] = []
+    if isinstance(cfg.get("train", {}).get("output_dir"), str):
+        cfg["train"]["output_dir"] = "runs"
+    return cfg
+
+
 def export(checkpoint, out, preset):
     """Training checkpoint -> released checkpoint (weights + config + Settings)."""
     ck = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    rel = dict(model=ck["model"], config=dict(ck["config"]), celltouch=asdict(PRESETS[preset]),
-               source=dict(file=str(checkpoint), epoch=ck.get("epoch")))
+    rel = dict(model=ck["model"], config=portable(ck["config"]), celltouch=asdict(PRESETS[preset]),
+               source=dict(file="/".join(Path(checkpoint).parts[-2:]), epoch=ck.get("epoch")))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     torch.save(rel, out)
     return out

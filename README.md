@@ -127,5 +127,16 @@ Annotated in-house volumes (MaCS, LSS and the Axial Sampling Dataset): <https://
 
 If you use CellTouch, please cite:
 
-> I. Grexa, M. Bolf, E. Recsanyi, A. Diosdi, P. Horvath. CellTouch: Learning to separate touching nuclei in
-> anisotropic 3D cell cultures. (in preparation)
+> I. Grexa, B. Marton, C. Molnar, E. Recsanyi, A. Diosdi, P. Horvath. CellTouch: Learning to separate touching
+> nuclei in anisotropic 3D cell cultures. bioRxiv (2026). <https://doi.org/10.64898/2026.11.27.769674>
+
+```bibtex
+@article{grexa2026celltouch,
+  author  = {Grexa, I. and Marton, B. and Molnar, C. and Recsanyi, E. and Diosdi, A. and Horvath, P.},
+  title   = {{CellTouch}: Learning to separate touching nuclei in anisotropic {3D} cell cultures},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.11.27.769674},
+  url     = {https://www.biorxiv.org/content/10.64898/2026.11.27.769674v1}
+}
+```

@@ -140,3 +140,9 @@ If you use CellTouch, please cite:
   url     = {https://www.biorxiv.org/content/10.64898/2026.11.27.769674v1}
 }
 ```
+
+## License
+
+Free for non-commercial use: research, teaching and personal projects. The code is under the
+[PolyForm Noncommercial License 1.0.0](LICENSE), and the [model weights](https://huggingface.co/grexai/Celltouch)
+are under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). For commercial use, contact the authors.
